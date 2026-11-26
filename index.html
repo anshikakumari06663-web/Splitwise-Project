@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Splitwise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Mini Splitwise</h1>
+
+    <section>
+      <h2>Friends</h2>
+      <div class="row">
+        <input id="friendName" placeholder="Friend name">
+        <button id="addFriendBtn">Add</button>
+      </div>
+      <ul id="friendList"></ul>
+    </section>
+
+    <section>
+      <h2>Add expense</h2>
+      <input id="desc" placeholder="Description">
+      <input id="amount" type="number" step="0.01" min="0" placeholder="Amount (₹)">
+      <label>Paid by <select id="paidBy"></select></label>
+      <p>Split between:</p>
+      <div id="participants"></div>
+      <button id="addExpenseBtn">Add expense</button>
+    </section>
+
+    <section>
+      <h2>Balances</h2>
+      <ul id="balances"></ul>
+    </section>
+
+    <section>
+      <h2>Settle up</h2>
+      <ul id="settlements"></ul>
+    </section>
+
+    <section>
+      <h2>Expense history</h2>
+      <ul id="expenseList"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

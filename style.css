@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; background: #f4f6f8; margin: 0; color: #222; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+h1 { text-align: center; }
+section { background: #fff; padding: 16px; border-radius: 10px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h2 { margin-top: 0; font-size: 1.1rem; }
+.row { display: flex; gap: 8px; }
+input, select { width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+button { background: #1a8f5c; color: #fff; border: 0; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+button:hover { background: #137a4d; }
+ul { list-style: none; padding: 0; margin: 8px 0 0; }
+li { padding: 8px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.owed { color: #1a8f5c; font-weight: 600; }
+.owes { color: #d33; font-weight: 600; }
+.chk { display: inline-block; margin-right: 12px; }
+.chk input { width: auto; margin-right: 4px; }
+.del { background: #d33; padding: 4px 10px; font-size: .85rem; }
+.empty { color: #888; }
