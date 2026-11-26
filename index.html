@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#4f46e5">
-<link rel="apple-touch-icon" href="icon-192.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Expense Splitter</title>
@@ -15,6 +12,17 @@
       <h1>Expense Splitter</h1>
       <button id="resetBtn" class="ghost">Reset group</button>
     </header>
+
+    <section>
+      <h2>Groups</h2>
+      <select id="groupSelect"></select>
+      <div class="row">
+        <input id="groupName" placeholder="New group name (e.g. Goa trip)" maxlength="30">
+        <button id="addGroupBtn">Create</button>
+      </div>
+      <button id="deleteGroupBtn" class="small danger">Delete this group</button>
+      <p class="error" id="groupError" role="alert"></p>
+    </section>
 
     <section>
       <h2>Members <small id="memberCount"></small></h2>

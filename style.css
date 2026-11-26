@@ -23,6 +23,8 @@ button.small { padding: 6px 12px; font-size: .85rem; }
 button.danger { background: #fef3f2; color: var(--bad); }
 button.danger:hover { background: #fee4e2; }
 #addExpenseBtn { width: 100%; margin-top: 10px; }
+#deleteGroupBtn { margin-top: 8px; }
+#groupSelect { font-weight: 600; margin-bottom: 8px; }
 ul { list-style: none; margin: 8px 0 0; padding: 0; }
 li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 li:last-child { border-bottom: 0; }

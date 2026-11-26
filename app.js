@@ -3,18 +3,48 @@ const $ = id => document.getElementById(id);
 const rupees = p => '₹' + (p / 100).toFixed(2);
 
 // ---------- State ----------
+// store = { groups: [{ id, name, friends, expenses }], activeId }
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && Array.isArray(s.friends) && Array.isArray(s.expenses)) return s;
+    if (s && Array.isArray(s.groups) && s.groups.length) return s;
+    if (s && Array.isArray(s.friends) && Array.isArray(s.expenses)) {
+      // migrate old single-group data
+      const id = Date.now();
+      return { groups: [{ id, name: 'My group', friends: s.friends, expenses: s.expenses }], activeId: id };
+    }
   } catch (e) {}
-  return { friends: [], expenses: [] };
+  const id = Date.now();
+  return { groups: [{ id, name: 'My group', friends: [], expenses: [] }], activeId: id };
 }
-let state = load();
-const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+let store = load();
+// `state` always points at the active group
+let state = store.groups.find(g => g.id === store.activeId) || store.groups[0];
+const save = () => localStorage.setItem(KEY, JSON.stringify(store));
 const showError = (id, msg) => { $(id).textContent = msg; };
 
 // ---------- Actions ----------
+function switchGroup(id) {
+  store.activeId = id;
+  state = store.groups.find(g => g.id === id);
+  $('participants').innerHTML = '';   // so checkboxes reset for the new group
+  showError('memberError', '');
+  showError('expenseError', '');
+  save(); render();
+}
+
+function addGroup() {
+  const name = $('groupName').value.trim();
+  showError('groupError', '');
+  if (!name) return showError('groupError', 'Group name cannot be empty.');
+  if (store.groups.some(g => g.name.toLowerCase() === name.toLowerCase()))
+    return showError('groupError', 'A group with that name already exists.');
+  const g = { id: Date.now(), name, friends: [], expenses: [] };
+  store.groups.push(g);
+  $('groupName').value = '';
+  switchGroup(g.id);
+}
+
 function addFriend() {
   const name = $('friendName').value.trim();
   showError('memberError', '');
@@ -140,6 +170,12 @@ function el(tag, text, cls) {
 }
 
 function render() {
+  // groups dropdown
+  const gs = $('groupSelect');
+  gs.innerHTML = '';
+  store.groups.forEach(g => { const o = el('option', g.name); o.value = g.id; gs.appendChild(o); });
+  gs.value = state.id;
+
   // keep current form selections
   const old = [...document.querySelectorAll('#participants input')];
   const known = new Set(old.map(c => c.value));
@@ -225,6 +261,27 @@ function render() {
 }
 
 // ---------- Wire up ----------
+$('addGroupBtn').addEventListener('click', addGroup);
+$('groupName').addEventListener('keydown', e => { if (e.key === 'Enter') addGroup(); });
+$('groupSelect').addEventListener('change', () => switchGroup(Number($('groupSelect').value)));
+
+let delArmed = false;
+$('deleteGroupBtn').addEventListener('click', () => {
+  const btn = $('deleteGroupBtn');
+  showError('groupError', '');
+  if (store.groups.length === 1) return showError('groupError', 'You need at least one group.');
+  if (!delArmed) {
+    delArmed = true;
+    btn.textContent = 'Click again to confirm';
+    setTimeout(() => { delArmed = false; btn.textContent = 'Delete this group'; }, 3000);
+    return;
+  }
+  delArmed = false;
+  btn.textContent = 'Delete this group';
+  store.groups = store.groups.filter(g => g.id !== state.id);
+  switchGroup(store.groups[0].id);
+});
+
 $('addFriendBtn').addEventListener('click', addFriend);
 $('friendName').addEventListener('keydown', e => { if (e.key === 'Enter') addFriend(); });
 $('addExpenseBtn').addEventListener('click', addExpense);
@@ -240,11 +297,9 @@ $('resetBtn').addEventListener('click', () => {
   }
   armed = false;
   btn.textContent = 'Reset group';
-  state = { friends: [], expenses: [] };
+  state.friends = [];
+  state.expenses = [];
   save(); render();
 });
 
 render();
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
